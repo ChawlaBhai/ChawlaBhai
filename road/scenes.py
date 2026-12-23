@@ -156,7 +156,7 @@ def trips(p):
     for x, y, c in ((655, 282, OCHRE), (775, 452, ROSE), (930, 452, TEAL)):              # tents
         b += path(f"M{x-48} {y}L{x} {y-66}L{x+48} {y}Z", c, INK, 6) + path(f"M{x-14} {y}L{x} {y-34}L{x+14} {y}Z", INK)
     b += '<g class="tw">' + path("M846 446Q828 420 851 394Q874 420 860 446Z", "#ff8a3c", INK, 4) + "</g>" + path("M828 454 878 444M828 444 878 454", stroke="#6b4636", sw=8)
-    b += billboard(36, 118, 500, 262, "2022", "GULAAB JAMOON", "now Weekoff", ["Began in college to get my own", "trips free. Became 100+ trips", "and a 20K+ community."], ROSE, p)
+    b += billboard(36, 118, 500, 262, "2022", "GULAAB JAMOON", "now Weekoff.in", ["Began in college to get my own", "trips free. Became 100+ trips", "and a 20K+ community."], ROSE, p)
     b += rider(d, 0)
     return svg(f"02-weekoff-{p['name']}", W, H, b, "", "First stop, 2022: Gulaab Jamoon, now Weekoff",
                f'<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{p["land2"]}"/><stop offset="1" stop-color="{p["land"]}"/></linearGradient>')
@@ -173,7 +173,7 @@ def supply(p):
         b += rect(x, y, 34, 30, c, 3, INK, 5) + path(f"M{x+17} {y+2}V{y+12}", stroke=CREAM, sw=5)
     for x, y, s in ((60, 130, .8), (50, 440, 1), (330, 465, .8), (120, 470, .7), (950, 470, .7)):
         b += tree(x, y, s, p)
-    b += billboard(464, 118, 500, 262, "2023", "PRECIOUSLY", "now Liwip", ["Corporate supply that grew into", "commerce for the gig economy.", "Bootstrapped to ₹30L a month."], TEAL, p)
+    b += billboard(464, 118, 500, 262, "2023", "PRECIOUSLY", "now Liwip.com", ["Corporate supply that grew into", "commerce for the gig economy.", "Bootstrapped to ₹30L a month."], TEAL, p)
     for i, c in enumerate((RED, INDIGO)):                                # delivery riders
         b += f'<g>{rect(-20,-9,40,18,INK,8)}{rect(-24,-13,22,26,c,4,INK,4)}{circ(6,0,9,CREAM,INK,4)}<animateMotion dur="7s" begin="-{i*3.4}s" repeatCount="indefinite" rotate="auto" path="{d}"/></g>'
     b += rider(d, 4)
@@ -231,7 +231,6 @@ def junction(p):
 
 
 # ------------------------------------------------- 6. side streets
-OCHRE_D = "#b9852a"
 SHOPS = [
     ("phisphis", "PHISPHIS", "Free offline dictation for Mac", ROSE, "mic"),
     ("ilovemd", "I LOVE MD", "Any file to clean Markdown", INDIGO, "md"),
@@ -239,10 +238,6 @@ SHOPS = [
     ("invitely", "INVITELY", "Animated wedding invitations", VIOLET, "mail"),
     ("memtry", "MEMTRY", "GitHub for AI memory", TEAL, "brain"),
 ("yhatepdf", "Y HATE PDF", "Private PDF tools, on device", RED, "pdf"),
-    ("mailsimp", "MAILSIMP", "All your mailboxes, one home", OCHRE_D, "inbox"),
-    ("munkzo", "MUNKZO", "Flight deals out of India", INDIGO, "plane"),
-    ("raahi", "RAAHI", "Travel log for riders, trekkers", GREEN, "pin"),
-    ("sanskriti", "SANSKRITI", "Aartis and bhajans, one app", "#c9603b", "diya"),
 ]
 
 
@@ -263,17 +258,7 @@ def icon(k):
         return (path("M-36 -48H14L38 -24V48H-36Z", CREAM, INK, 6) + path("M14 -48V-24H38", stroke=INK, sw=6)
                 + rect(-50, -6, 82, 34, RED, 6, INK, 5) + text("PDF", -9, 20, 27, CREAM, "bold", "middle")
                 + '<g class="tw">' + path("M54 -40 74 -20M74 -40 54 -20", stroke=RED, sw=9) + "</g>")
-    if k == "inbox":
-        return ('<g class="bob">' + rect(-34, -48, 68, 46, CREAM, 6, INK, 6) + path("M-32 -44 0 -20 32 -44", stroke=INK, sw=6) + "</g>"
-                + path("M-60 0H-24L-14 18H14L24 0H60V44H-60Z", OCHRE, INK, 6))
-    if k == "plane":
-        return (path("M-86 34Q-40 40 -8 18", stroke=CREAM, sw=5, extra='stroke-dasharray="10 12" class="flow"') + '<g class="bob"><g transform="rotate(-24)">'
-                + path("M-34 0 -54 -26H-38L-14 -8H8L-14 -46H4L36 -8H54Q70 0 54 8H36L4 46H-14L8 8H-14Z", CREAM, INK, 6) + "</g></g>")
-    if k == "pin":
-        return (path("M-74 40Q-40 10 -6 38T74 26", stroke=CREAM, sw=7, extra='stroke-dasharray="14 12" class="flow"')
-                + '<g class="bob">' + path("M0 30C-40 -10 -34 -52 0 -52C34 -52 40 -10 0 30Z", RED, INK, 6) + circ(0, -18, 12, CREAM, INK, 5) + "</g>")
-    return (path("M-58 6H58Q50 44 0 44T-58 6Z", OCHRE, INK, 6) + path("M-34 24H34", stroke=RED, sw=6)
-            + '<g class="bob">' + path("M0 4C-26 -14 -12 -36 0 -58C12 -36 26 -14 0 4Z", "#ff8a3c", INK, 6) + path("M0 -2C-9 -12 -5 -22 0 -30C5 -22 9 -12 0 -2Z", CREAM) + "</g>")
+    raise KeyError(k)
 
 
 def shop(p, i):
