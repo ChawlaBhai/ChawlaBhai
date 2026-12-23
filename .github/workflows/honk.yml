@@ -1,0 +1,34 @@
+name: honk
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: road
+
+jobs:
+  honk:
+    if: startsWith(github.event.issue.title, 'honk')
+    runs-on: ubuntu-latest
+    env:
+      HONKER: ${{ github.event.issue.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 road/live.py honk
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/road road/honks.json
+          git commit -m "Honk"
+          git pull --rebase && git push
+      - run: |
+          gh issue comment "$ISSUE" --body "Horn OK! Your plate is on the road now: https://github.com/ChawlaBhai (give GitHub's image cache a few minutes). Phir milenge."
+          gh issue close "$ISSUE"

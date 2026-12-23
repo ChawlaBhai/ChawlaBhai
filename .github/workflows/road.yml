@@ -1,0 +1,30 @@
+name: redraw the road
+
+on:
+  schedule:
+    - cron: "45 0 * * *"      # 06:15 in Bengaluru
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["road/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: road
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 road/scenes.py && python3 road/live.py
+      - name: commit if the city changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/road
+          git diff --cached --quiet && exit 0
+          git commit -m "Redraw Commit City"
+          git pull --rebase && git push
