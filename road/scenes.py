@@ -231,13 +231,18 @@ def junction(p):
 
 
 # ------------------------------------------------- 6. side streets
+OCHRE_D = "#b9852a"
 SHOPS = [
     ("phisphis", "PHISPHIS", "Free offline dictation for Mac", ROSE, "mic"),
     ("ilovemd", "I LOVE MD", "Any file to clean Markdown", INDIGO, "md"),
     ("wymm", "WYMM", "Marriage biodata as a website", RED, "ring"),
     ("invitely", "INVITELY", "Animated wedding invitations", VIOLET, "mail"),
     ("memtry", "MEMTRY", "GitHub for AI memory", TEAL, "brain"),
-    ("incometax", "INCOME TAX 2.0", "The tax portal, reimagined", GREEN, "rupee"),
+("yhatepdf", "Y HATE PDF", "Private PDF tools, on device", RED, "pdf"),
+    ("mailsimp", "MAILSIMP", "All your mailboxes, one home", OCHRE_D, "inbox"),
+    ("munkzo", "MUNKZO", "Flight deals out of India", INDIGO, "plane"),
+    ("raahi", "RAAHI", "Travel log for riders, trekkers", GREEN, "pin"),
+    ("sanskriti", "SANSKRITI", "Aartis and bhajans, one app", "#c9603b", "diya"),
 ]
 
 
@@ -254,7 +259,21 @@ def icon(k):
     if k == "brain":
         pts = ((-44, -18), (0, -40), (44, -18), (-34, 28), (34, 28), (0, 2))
         return "".join(path(f"M0 2L{x} {y}", stroke=CREAM, sw=6) for x, y in pts[:5]) + "".join(circ(x, y, 13, CREAM if i < 5 else OCHRE, INK, 5, f'class="tw" style="animation-delay:-{i*.5}s"' if i < 5 else "") for i, (x, y) in enumerate(pts))
-    return circ(0, 0, 46, OCHRE, INK, 6) + text("₹", 0, 24, 66, INK, "bold", "middle")
+    if k == "pdf":
+        return (path("M-36 -48H14L38 -24V48H-36Z", CREAM, INK, 6) + path("M14 -48V-24H38", stroke=INK, sw=6)
+                + rect(-50, -6, 82, 34, RED, 6, INK, 5) + text("PDF", -9, 20, 27, CREAM, "bold", "middle")
+                + '<g class="tw">' + path("M54 -40 74 -20M74 -40 54 -20", stroke=RED, sw=9) + "</g>")
+    if k == "inbox":
+        return ('<g class="bob">' + rect(-34, -48, 68, 46, CREAM, 6, INK, 6) + path("M-32 -44 0 -20 32 -44", stroke=INK, sw=6) + "</g>"
+                + path("M-60 0H-24L-14 18H14L24 0H60V44H-60Z", OCHRE, INK, 6))
+    if k == "plane":
+        return (path("M-86 34Q-40 40 -8 18", stroke=CREAM, sw=5, extra='stroke-dasharray="10 12" class="flow"') + '<g class="bob"><g transform="rotate(-24)">'
+                + path("M-34 0 -54 -26H-38L-14 -8H8L-14 -46H4L36 -8H54Q70 0 54 8H36L4 46H-14L8 8H-14Z", CREAM, INK, 6) + "</g></g>")
+    if k == "pin":
+        return (path("M-74 40Q-40 10 -6 38T74 26", stroke=CREAM, sw=7, extra='stroke-dasharray="14 12" class="flow"')
+                + '<g class="bob">' + path("M0 30C-40 -10 -34 -52 0 -52C34 -52 40 -10 0 30Z", RED, INK, 6) + circ(0, -18, 12, CREAM, INK, 5) + "</g>")
+    return (path("M-58 6H58Q50 44 0 44T-58 6Z", OCHRE, INK, 6) + path("M-34 24H34", stroke=RED, sw=6)
+            + '<g class="bob">' + path("M0 4C-26 -14 -12 -36 0 -58C12 -36 26 -14 0 4Z", "#ff8a3c", INK, 6) + path("M0 -2C-9 -12 -5 -22 0 -30C5 -22 9 -12 0 -2Z", CREAM) + "</g>")
 
 
 def shop(p, i):
