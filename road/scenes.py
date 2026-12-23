@@ -35,7 +35,7 @@ def hero(p):
             f'<clipPath id="c"><path d="M0 {H}V28Q0 0 28 0H972Q1000 0 1000 28V{H}Z"/></clipPath>')
     b = rect(0, 0, W, vy + 2, "url(#s)")
     if p["star"]:
-        b += stars(70, W, 250) + circ(905, 214, 30, "#fff1cf") + circ(918, 206, 26, p["sky0"], extra='opacity=".95"')
+        b += stars(70, W, 250) + path("M912 185A30 30 0 1 0 934 224A25 25 0 0 1 912 185Z", "#fff1cf")
     else:
         b += circ(905, 214, 32, "#fff1c4") + circ(905, 214, 52, "#fff1c4", extra='opacity=".35"')
         for x, y, s in ((90, 80, 1), (760, 60, .7), (120, 235, .6)):
