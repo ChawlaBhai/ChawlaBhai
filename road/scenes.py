@@ -232,12 +232,16 @@ def junction(p):
 
 # ------------------------------------------------- 6. side streets
 SHOPS = [
+    ("mockster", "MOCKSTER", "An exam hall in your pocket", "#6f9a1c", "smirk"),
+    ("trackr", "TRACKR", "Every parcel in one place", INDIGO, "parcel"),
+    ("rokda", "ROKDA", "Knows who owes chai money", GREEN, "rupee"),
+    ("sanskriti", "SANSKRITI", "The aarti sangrah for my Dadi", "#d9772b", "diya"),
     ("phisphis", "PHISPHIS", "Free offline dictation for Mac", ROSE, "mic"),
     ("ilovemd", "I LOVE MD", "Any file to clean Markdown", INDIGO, "md"),
     ("wymm", "WYMM", "Marriage biodata as a website", RED, "ring"),
     ("invitely", "INVITELY", "Animated wedding invitations", VIOLET, "mail"),
     ("memtry", "MEMTRY", "GitHub for AI memory", TEAL, "brain"),
-("yhatepdf", "Y HATE PDF", "Private PDF tools, on device", RED, "pdf"),
+    ("yhatepdf", "Y HATE PDF", "Private PDF tools, on device", RED, "pdf"),
 ]
 
 
@@ -258,6 +262,19 @@ def icon(k):
         return (path("M-36 -48H14L38 -24V48H-36Z", CREAM, INK, 6) + path("M14 -48V-24H38", stroke=INK, sw=6)
                 + rect(-50, -6, 82, 34, RED, 6, INK, 5) + text("PDF", -9, 20, 27, CREAM, "bold", "middle")
                 + '<g class="tw">' + path("M54 -40 74 -20M74 -40 54 -20", stroke=RED, sw=9) + "</g>")
+    if k == "smirk":                                                      # Mockster, watching you
+        lid = lambda x, d: (f'<path d="M{x-17} -10A17 17 0 0 0 {x+17} -10Z" fill="#fff" stroke="{INK}" stroke-width="4"/>' + f'<g class="tw" style="animation-duration:{d}s">{circ(x+4, -3, 7, INK)}</g>'
+                            + path(f"M{x-21} -11H{x+21}", stroke=INK, sw=8))
+        return circ(0, 0, 54, "#c8ff3e", INK, 6) + '<ellipse cx="-20" cy="-30" rx="16" ry="9" fill="#fff" opacity=".45" transform="rotate(-28 -20 -30)"/>' + lid(-21, 5) + lid(22, 5) + path("M-14 24Q12 34 28 12", stroke=INK, sw=8)
+    if k == "parcel":
+        return (path("M-50 -14 0 -36 50 -14V32L0 54-50 32Z", "#c98d56", INK, 6) + path("M-50 -14 0 8 50 -14M0 8V54", stroke=INK, sw=6) + path("M-26 -25 25 -3V14", stroke=CREAM, sw=9)
+                + '<g class="bob">' + path("M0 -8C-22 -34 -20 -58 0 -58S22 -34 0 -8Z", RED, INK, 5) + circ(0, -38, 8, CREAM, INK, 4) + "</g>")
+    if k == "rupee":
+        return (f'<g transform="rotate(-8)">{rect(-66, -30, 132, 68, "#8fd6a0", 8, INK, 6)}{circ(0, 4, 25, CREAM, INK, 5)}{text("₹", 0, 18, 40, INK, "bold", "middle")}</g>'
+                + "".join(f'<g class="bob" style="animation-delay:-{i*.7}s">{circ(x, y, 13, OCHRE, INK, 5)}</g>' for i, (x, y) in enumerate(((-58, -42), (60, -36), (66, 38)))))
+    if k == "diya":
+        return (path("M-54 8H54Q46 46 0 46T-54 8Z", "#c8643a", INK, 6) + path("M-40 20H40", stroke=OCHRE, sw=5, extra='stroke-dasharray="2 13"')
+                + '<g class="tw">' + circ(0, -20, 40, OCHRE, extra='opacity=".28"') + "</g>" + '<g class="bob">' + path("M0 8C-24 -8 -12 -34 0 -56C12 -34 24 -8 0 8Z", "#ff9447", INK, 5) + path("M0 4C-10 -6 -6 -18 0 -30C6 -18 10 -6 0 4Z", CREAM) + "</g>")
     raise KeyError(k)
 
 
