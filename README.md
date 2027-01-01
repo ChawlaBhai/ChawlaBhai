@@ -6,21 +6,31 @@ I build things, mostly because I can't sit still. Started a travel company in co
 
 Now I'm building **[ONEWAY](https://1way.dev)** with [Atharva](https://atharva.1way.dev). Every AI in one place, one way. The foundation the next generation builds its AI products on.
 
-When something I made for myself turns out useful, I open it up. Nine of them are in the garage above, all Apache-2.0, all made to run on your own machine without an account:
+When something I made for myself turns out useful, I open it up. Nine of them are in the garage above, all Apache-2.0, all made to run on your own machine without an account. This is what they do:
 
-| | What you can take from it |
-|---|---|
-| **[Memtry](https://github.com/ChawlaBhai/memtry)** | One memory shared by every AI agent on your computer |
-| **[Invitely](https://github.com/ChawlaBhai/open-invitely)** | Animated invitations, and a way to keep guests' numbers off the server |
-| **[WYMM](https://github.com/ChawlaBhai/open-wymm)** | Private links that hide a photo and a number until you say yes |
-| **[yHatePDF](https://github.com/ChawlaBhai/open-yhatepdf)** | 52 PDF tools that run in the browser, and tests that prove no file leaves |
-| **[iLoveMD](https://github.com/ChawlaBhai/open-ilovemd)** | PDF, Word and Excel to clean Markdown, with redaction |
-| **[Raahi](https://github.com/ChawlaBhai/open-raahi)** | Ride recording, navigation and an encrypted group convoy |
-| **[Sanskriti](https://github.com/ChawlaBhai/open-sanskriti)** | 584 old texts with their sources, in letters my Dadi can read |
-| **[Rokda](https://github.com/ChawlaBhai/open-rokda)** | A parser that understands "chai 40, auto 120 yesterday" |
-| **[phisphis](https://github.com/ChawlaBhai/open-phisphis)** | Hold a key, talk, and clean text lands at your cursor |
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/memtry"><img width="100%" src="assets/films/memtry.webp" alt="A rule told to Claude Code turns up in Codex"></a><br><b><a href="https://github.com/ChawlaBhai/memtry">Memtry</a></b><br>One memory shared by every AI agent on your computer</td>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/open-invitely"><img width="100%" src="assets/films/invitely.webp" alt="A toy train takes a family through three wedding functions"></a><br><b><a href="https://github.com/ChawlaBhai/open-invitely">Invitely</a></b><br>Animated invitations, and a way to keep guests' numbers off the server</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/open-wymm"><img width="100%" src="assets/films/wymm.webp" alt="A marriage biodata changes from design to design"></a><br><b><a href="https://github.com/ChawlaBhai/open-wymm">WYMM</a></b><br>Private links that hide a photo and a number until you say yes</td>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/open-yhatepdf"><img width="100%" src="assets/films/yhatepdf.webp" alt="A PDF with a face gets torn, stamped and crushed"></a><br><b><a href="https://github.com/ChawlaBhai/open-yhatepdf">yHatePDF</a></b><br>52 PDF tools that run in the browser, and tests that prove no file leaves</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/open-raahi"><img width="100%" src="assets/films/raahi.webp" alt="Turn by turn on the phone and on the round dash"></a><br><b><a href="https://github.com/ChawlaBhai/open-raahi">Raahi</a></b><br>Ride recording, navigation and an encrypted group convoy</td>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/open-sanskriti"><img width="100%" src="assets/films/sanskriti.webp" alt="A mantra whose letters grow with a tap"></a><br><b><a href="https://github.com/ChawlaBhai/open-sanskriti">Sanskriti</a></b><br>584 old texts with their sources, in letters my Dadi can read</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/open-rokda"><img width="100%" src="assets/films/rokda.webp" alt="Three expenses typed like a text message"></a><br><b><a href="https://github.com/ChawlaBhai/open-rokda">Rokda</a></b><br>A parser that understands "chai 40, auto 120 yesterday"</td>
+<td width="50%" valign="top"><a href="https://github.com/ChawlaBhai/open-ilovemd"><img width="100%" src="assets/films/ilovemd.webp" alt="A PDF goes in and Markdown comes out"></a><br><b><a href="https://github.com/ChawlaBhai/open-ilovemd">iLoveMD</a></b><br>PDF, Word and Excel to clean Markdown, with redaction</td>
+</tr>
+<tr>
+<td width="50%" valign="top" colspan="2" align="center"><a href="https://github.com/ChawlaBhai/open-phisphis"><img width="50%" src="assets/films/phisphis.webp" alt="Dictation into a text field"></a><br><b><a href="https://github.com/ChawlaBhai/open-phisphis">phisphis</a></b><br>Hold a key, talk, and clean text lands at your cursor</td>
+</tr>
+</table>
 
-Want to add a design, a bike, a language or a fix? Open an issue or send a pull request. First one ever is welcome too.
+Want to add a design, a bike, a language or a fix? Every project has a few [starter tasks](https://github.com/search?q=user%3AChawlaBhai+label%3A%22good+first+issue%22+state%3Aopen&type=issues), written so you can begin without asking me. First pull request ever is welcome too.
 
 If you're building with AI, or you just want chai in Bengaluru, say hi: **[LinkedIn](https://linkedin.com/in/13sahajchawla)** · **[X](https://x.com/wiserchaos)** · **[Website](https://sahaj.1way.dev)** · **[Email](mailto:sahajsadhu@gmail.com)**
 
@@ -36,7 +46,7 @@ If you're building with AI, or you just want chai in Bengaluru, say hi: **[Linke
 **Fuel:** chai. Always chai.
 
 **How this page works**
-- No JavaScript and no GIFs. Every scene is an animated SVG drawn by [a few Python files](road/), including the 3D road at the top.
+- No JavaScript. Every scene on the road is an animated SVG drawn by [a few Python files](road/), including the 3D road at the top.
 - Switch GitHub between dark and light theme: the whole road goes from night to day.
 - Commit City is my real contribution graph. It gets rebuilt every morning.
 - The truck is real too. Honk, and a workflow paints your username on a number plate.
