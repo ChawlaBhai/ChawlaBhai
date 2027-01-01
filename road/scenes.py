@@ -275,6 +275,9 @@ def icon(k):
     if k == "diya":
         return (path("M-54 8H54Q46 46 0 46T-54 8Z", "#c8643a", INK, 6) + path("M-40 20H40", stroke=OCHRE, sw=5, extra='stroke-dasharray="2 13"')
                 + '<g class="tw">' + circ(0, -20, 40, OCHRE, extra='opacity=".28"') + "</g>" + '<g class="bob">' + path("M0 8C-24 -8 -12 -34 0 -56C12 -34 24 -8 0 8Z", "#ff9447", INK, 5) + path("M0 4C-10 -6 -6 -18 0 -30C6 -18 10 -6 0 4Z", CREAM) + "</g>")
+    if k == "helmet":
+        return (path("M-54 30V-4A54 50 0 0 1 54 -4V6L30 12V30Q0 46 -54 30Z", "#ff9f1c", INK, 6) + path("M-2 -22H52Q58 -2 54 8H8Q-10 2 -2 -22Z", "#24304f", INK, 6)
+                + path("M12 -12H36", stroke="#8ec3e6", sw=6, extra='class="tw"') + path("M-40 -22Q-20 -46 8 -46", stroke=CREAM, sw=6))
     raise KeyError(k)
 
 
@@ -309,8 +312,70 @@ def lane_sign(p):
     return svg(f"06-lane-{p['name']}", W, H, b, "", "Side streets: things I built for fun")
 
 
+# ------------------------------------------------- 7. the open garage (open source)
+BAYS = [
+    ("memtry", "MEMTRY", "One memory, every agent", TEAL, "brain"),
+    ("open-invitely", "INVITELY", "Worlds you can build", VIOLET, "mail"),
+    ("open-wymm", "WYMM", "Links that keep secrets", RED, "ring"),
+    ("open-yhatepdf", "Y HATE PDF", "52 tools, 0 uploads", RED, "pdf"),
+    ("open-raahi", "RAAHI", "Map, garage, convoy", "#c9741a", "helmet"),
+    ("open-ilovemd", "I LOVE MD", "Files in, Markdown out", INDIGO, "md"),
+    ("open-sanskriti", "SANSKRITI", "Old texts, big letters", "#d9772b", "diya"),
+    ("open-rokda", "ROKDA", "Type chai 20. Done.", GREEN, "rupee"),
+    ("open-phisphis", "PHISPHIS", "Hold a key and talk", ROSE, "mic"),
+]
+
+
+def spanner(x, y, r, c):
+    return f'<g transform="translate({x} {y}) rotate({r})">' + path("M0 -34V34", stroke=INK, sw=20) + path("M0 -34V34", stroke=c, sw=9) + path("M-15 -52V-36L0 -26 15 -36V-52", stroke=INK, sw=17) + path("M-15 -52V-36L0 -26 15 -36V-52", stroke=c, sw=7) + "</g>"
+
+
+def garage(p):
+    H = 250
+    b = rect(0, 0, W, H, p["land"]) + rect(434, -10, 132, 90, p["road"], 0, INK, 7) + path("M500 -20V70", stroke=AMBER, sw=7, extra='stroke-dasharray="34 46" class="flow"')
+    b += path("M20 120 70 62H930L980 120Z", p["far"], INK, 8)
+    b += "".join(path(f"M{x} 66 {x + (x - 500) * .1:.0f} 116", stroke=INK, sw=4, extra='opacity=".45"') for x in range(110, 920, 52))
+    b += rect(14, 116, 972, 150, p["mid"], 0, INK, 8)
+    b += rect(140, 22, 720, 136, INK, 16) + rect(149, 31, 702, 118, OCHRE, 11) + rect(160, 42, 680, 96, "none", 7, INK, 4)
+    b += text("THE OPEN GARAGE", 500, 104, 62, INK, "bungee", "middle", fit=590) + text("OPEN SOURCE. COME TAKE IT APART.", 500, 129, 20, INK, "bold", "middle", 1)
+    b += f'<g class="bob">{spanner(84, 176, -28, "#c9ced9")}</g><g class="bob" style="animation-delay:-.35s">{spanner(916, 176, 28, "#c9ced9")}</g>'
+    for k in range(9):                                                    # bulbs on a wire
+        x = 180 + k * 80
+        b += circ(x, 196, 20, OCHRE, extra=f'opacity=".22" class="tw" style="animation-delay:-{k * .4:.1f}s"') + circ(x, 196, 8, OCHRE, INK, 4)
+    b += path("M150 184Q500 190 850 184", stroke=INK, sw=4)
+    b += rect(0, 224, W, 30, INK)
+    b += "".join(path(f"M{x} 250 {x + 30} 226H{x + 58}L{x + 28} 250Z", OCHRE) for x in range(-20, 1010, 58)) + rect(14, 224, 972, 5, INK)
+    return svg(f"08-garage-{p['name']}", W, H, b, "", "The open garage: open source, come take it apart")
+
+
+def bay(p, i):
+    slug, name, line, col, ic = BAYS[i]
+    w, H, c = 340, 330, i % 3
+    b = rect(0, 0, w, H, p["land"]) + rect(5 if c == 0 else -10, -10, w + 20 if c == 1 else w + 4 - (0 if c == 0 else 0), H + 20, p["mid"])
+    if c == 0: b += rect(0, 0, 9, H, INK)
+    if c == 2: b += rect(w - 9, 0, 9, H, INK) + ""
+    b += rect(26, 20, 288, 216, "#241d3d" if p["star"] else "#4c3f69", 0, INK, 7)
+    b += "".join(rect(30, 24 + k * 15, 280, 12, "#8a90ab" if p["star"] else "#b9bfd0", 2, INK, 3) for k in range(3)) + rect(146, 66, 48, 9, INK, 4)
+    b += f'<ellipse cx="170" cy="206" rx="104" ry="11" fill="#000" opacity=".3"/>'
+    b += path("M74 224V204H266V224", stroke=INK, sw=14) + path("M74 224V204H266V224", stroke=OCHRE, sw=6)
+    b += f'<g transform="translate(170 146) scale(.92)">{icon(ic)}</g>'
+    b += f'<g class="wave" style="animation-duration:{2 + i % 4 * .3:.1f}s">{spanner(291, 172, 14, "#c9ced9")}</g>' if i % 2 else spanner(62, 172, -10, "#c9ced9")
+    b += rect(16, 226, 308, 52, INK, 9) + rect(21, 231, 298, 42, col, 7) + text(name, 170, 263, 31, CREAM, "bungee", "middle", fit=270)
+    b += rect(26, 282, 288, 34, p["board"], 6, INK, 5) + text(line, 170, 306, 20, p["text"], "bold", "middle", fit=268)
+    return svg(f"08-bay-{slug.removeprefix('open-')}-{p['name']}", w, H, b, "", f"{name}, open source: {line}")
+
+
+def gate(p):
+    H = 80
+    b = rect(0, 0, W, H, p["land"]) + rect(434, 20, 132, 80, p["road"], 0, INK, 7) + path("M500 30V100", stroke=AMBER, sw=7, extra='stroke-dasharray="34 46" class="flow"')
+    b += rect(0, 0, W, 28, INK)
+    b += "".join(path(f"M{x} 26 {x + 30} 2H{x + 58}L{x + 28} 26Z", OCHRE) for x in range(-20, 1010, 58)) + rect(0, 0, W, 4, INK) + rect(0, 24, W, 6, INK)
+    return svg(f"08-gate-{p['name']}", W, H, b, "", "Back on the road")
+
+
 if __name__ == "__main__":
     for pal in (NIGHT, DAY):
-        for fn in (hero, trips, supply, junction, lane_sign):
+        for fn in (hero, trips, supply, junction, lane_sign, garage, gate):
             print(pal["name"], fn.__name__, fn(pal) // 1024, "KB")
         print("shops", sum(shop(pal, i) for i in range(len(SHOPS))) // 1024, "KB")
+        print("bays", sum(bay(pal, i) for i in range(len(BAYS))) // 1024, "KB")

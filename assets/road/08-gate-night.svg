@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 80" width="1000" height="80" preserveAspectRatio="none" role="img"><title>Back on the road</title><style>
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wave{50%{transform:rotate(-38deg)}}
+@keyframes tw{50%{opacity:.25}}
+@keyframes flow{to{stroke-dashoffset:-80}}
+.bob{animation:bob .7s ease-in-out infinite}.tw{animation:tw 3s ease-in-out infinite}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+.wave{animation:wave .8s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
+.flow{animation:flow 1.6s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}</style><defs></defs><rect x="0" y="0" width="1000" height="80" fill="#171c3f" /><rect x="434" y="20" width="132" height="80" fill="#2b2d3f" stroke="#1b1526" stroke-width="7" /><path d="M500 30V100" fill="none" stroke="#ffad00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="34 46" class="flow"/><rect x="0" y="0" width="1000" height="28" fill="#1b1526" /><path d="M-20 26 10 2H38L8 26Z" fill="#e8c468" /><path d="M38 26 68 2H96L66 26Z" fill="#e8c468" /><path d="M96 26 126 2H154L124 26Z" fill="#e8c468" /><path d="M154 26 184 2H212L182 26Z" fill="#e8c468" /><path d="M212 26 242 2H270L240 26Z" fill="#e8c468" /><path d="M270 26 300 2H328L298 26Z" fill="#e8c468" /><path d="M328 26 358 2H386L356 26Z" fill="#e8c468" /><path d="M386 26 416 2H444L414 26Z" fill="#e8c468" /><path d="M444 26 474 2H502L472 26Z" fill="#e8c468" /><path d="M502 26 532 2H560L530 26Z" fill="#e8c468" /><path d="M560 26 590 2H618L588 26Z" fill="#e8c468" /><path d="M618 26 648 2H676L646 26Z" fill="#e8c468" /><path d="M676 26 706 2H734L704 26Z" fill="#e8c468" /><path d="M734 26 764 2H792L762 26Z" fill="#e8c468" /><path d="M792 26 822 2H850L820 26Z" fill="#e8c468" /><path d="M850 26 880 2H908L878 26Z" fill="#e8c468" /><path d="M908 26 938 2H966L936 26Z" fill="#e8c468" /><path d="M966 26 996 2H1024L994 26Z" fill="#e8c468" /><rect x="0" y="0" width="1000" height="4" fill="#1b1526" /><rect x="0" y="24" width="1000" height="6" fill="#1b1526" /></svg>
